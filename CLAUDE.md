@@ -10,9 +10,14 @@ The north star is any game at high quality. No matter what you type in, a game s
 if it's gibberish. Of the two bars, GameSummoner has met the "any game" portion, and are actively
 researching and trying to improve the quality that GameSummoner provides.
 
-The pipeline runs on rented cards with open-weight well licensed models. The current cards and
-models are RTX PRO 6000 with Qwen3.8 Flash-Next in production, and 5090 with Qwen3.8 Flash-Next
-(IQ3_S, served by Basalt) for local testing.
+Every game is made one of two ways, chosen when it is summoned. A Private game runs every model on
+rented cards with open-weight well licensed models, and nothing leaves our hardware. A Quality game,
+the default for new accounts, sends its language model calls (design, build and gates) to an outside
+provider, currently DeepSeek V4.1 Flash over DeepSeek's API. Images and 3D models are made on our
+cards either way.
+
+The current cards and models for Private are RTX PRO 6000 with Qwen3.8 Flash-Next in production, and
+5090 with Qwen3.8 Flash-Next (IQ3_S, served by Basalt) for local testing.
 
 This file exists to describe how we work on GameSummoner, and how to make changes to it.
 
