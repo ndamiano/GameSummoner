@@ -3329,3 +3329,31 @@ text on labels, and the compare pass bought little and may have cost readability
 ask.
 
 **Details.** `labs/mockup-first/README.md`.
+
+## 2026-11-17 — a hand-keyed Blender mannequin re-skinned frame by frame by Qwen-Image 2.1 edit (local 5090)
+
+**Question.** Can a sprite walk come from a low-poly humanoid animated by hand in Blender, with
+Qwen-Image 2.1 Turbo edit swapping the mannequin for the character in a reference sheet one frame
+at a time? Motion, frame count and loop are ours; the model only draws the character in a pose it
+is shown. One character sheet, one side-view walk, 16 frames, about 8 s a frame at 896x1184.
+
+| change | silhouette IoU vs mannequin | what it fixed |
+|---|---|---|
+| empty latent, sheet only, 8 frames, both legs one colour | 0.70 | identity holds; legs never pass, frames four apart are the same picture |
+| far-side limbs darker, first output as an extra reference | 0.57 | every frame copies the reference's pose |
+| sampling from the mannequin latent at σ 0.99 | 0.75 | legs pass, the cycle reads (Nick: "looks good") |
+| a crop of only the head as the extra reference | 0.72 | head and hair hold across all 16 frames |
+| neutral grey mannequin with mitten hands | 0.64 | hands come back with fingers instead of fists and boxes |
+| a T-pose of the character, made by the same edit, as the reference | 0.63 | one or two buried hands; heads still need the crop |
+
+The pose lock is in the latent, not the prompt: the turbo schedule decides layout between σ 1.0
+and 0.978, so a start at 0.95 or lower returns the mannequin redrawn and 0.99 returns the
+character in the mannequin's pose. Any full picture of the character as a reference overrides the
+pose; a head crop does not. Hands follow the mannequin's hands, and hair drift was not the
+mannequin's hair block (the hairless mannequin drifts the same).
+
+**Verdict.** Works for one character and one side-view cycle; Nick: "this workflow actually
+works pretty dang well." The head crop was hand-picked from an earlier run, and other facings,
+one-shot actions, other body plans, matting and foot lock are untested. Not wired. One run.
+
+**Details.** `labs/animation-model-i2i/README.md`.
