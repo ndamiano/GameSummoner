@@ -3424,3 +3424,41 @@ without the genre for any ask.
 resume). The org chart as built buys polish and no depth. Not adopted as is. One run, no score.
 
 **Details.** `labs/studio/README.md`.
+
+## 2026-12-07 — the studio on Meta's Muse Ember, and a cache key (Meta API, `muse-ember-1.0`, reasoning max; images on the local 5090)
+
+What the studio costs and makes on a cheap outside model. Priced first from `creature-rpg`'s
+token counts (16.5 h on local Qwen4-35B, 97.5% of input cached): about $18 at Muse Ember's list
+prices, $33 at DeepSeek's peak prices, $55 on a card at $3.36 an hour. Then one run to measure it,
+"A game about penguin sledding", `usd_cap` 40, `n_ctx` 200,000 so no request reaches the
+provider's 200K tier, where the whole request bills at three times the price. Stopped by Nick at
+7.67 h inside milestone 6 of 11.
+
+| | |
+|---|---|
+| spend | $6.99: $3.05 input that missed the cache, $2.62 output, $1.31 cached input |
+| milestones closed | 5, at 1.1, 2.35, 3.37, 4.9 and 6.2 h; $6.18 for the five |
+| calls | 4,616, none failed, no resumes; largest prompt 183,785 tokens |
+| tickets at the 150-turn cap | 4 of 85 by milestone 5's close |
+| before the cache key, 2.61 h | 80.9% of 108.1M prompt tokens cached, $1.31 an hour |
+| after it, to 6.23 h | 96.1% of 203.5M prompt tokens cached, $0.76 an hour |
+
+The cache is automatic and has no way to be written ahead of a call. Without a key it is a matter
+of where a request lands: a fresh 10K prompt repeated six times over 34 s never hit. With
+`prompt_cache_key` the second call hit, 2.7 s later. The studio now sends the run id and the
+worker's name as the key on every request to an `api` entry; nothing the model reads changes.
+The run was paused at 2.61 h to add it, so both figures are from one run.
+
+The game is a 2D top-down sledder, "Pip & the Big Slide": three zones playable at milestone 5,
+with gates, fish, combo scoring, bumps, ramps, ice and crevasses. The plan was eleven milestones
+and conventional; it chose 2D with three.js beside it unused. The game at milestone 2's close cost
+$2.92 and is kept apart from the per-ticket snapshots as what $3 buys: one zone, steering, gates,
+fish and a scored results screen.
+
+**Verdict.** Nick, on the milestone 5 build: "This is honestly pretty good. The biggest issue with
+this one so far is audio." One run, one ask, no score and no comparison run. About $1.24 a closed
+milestone, a quarter of a rented card for the same hours. A cache key is worth about 40% of the
+bill on this provider and belongs on every API request. Not measured: the same ask on DeepSeek or
+a local model, and whether the cache holds as well on another day.
+
+**Details.** `labs/studio/README.md`.
