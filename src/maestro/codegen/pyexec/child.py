@@ -85,6 +85,7 @@ def main() -> int:
 
     out = io.StringIO()
     ns = {"__name__": "__main__", "__builtins__": __builtins__}
+    TOOLS.update({name: tuple(names) for name, names in json.loads(os.environ.pop("PYEXEC_TOOLS", "{}")).items()})
     ns.update({name: _stub(sock, name) for name in TOOLS})
 
     status = 0

@@ -258,6 +258,24 @@ def test_a_tool_is_called_the_way_any_python_function_is(tmp_path, tools, game):
     assert (tmp_path / "game" / "a.js").read_text() == "const a = 2;\n"
 
 
+def test_a_tool_the_caller_adds_is_called_by_its_own_argument_names(tmp_path, tools, game):
+    got = []
+
+    def create_ticket(to, title, after=()):
+        got.append((to, title, list(after)))
+        return f"Ticket T{len(got)} given to {to}."
+
+    out = runner.run(
+        'print(create_ticket("ux", "The HUD"))\n'
+        'print(create_ticket(to="engineering", title="A page", after=["T1"]))\n'
+        'import os\nprint("PYEXEC_TOOLS" in os.environ)\n'
+        'print(create_ticket("ux", "x", [], "one too many"))\n', {**tools, "create_ticket": create_ticket}, game)
+    assert out.stdout.splitlines()[:3] == ["Ticket T1 given to ux.", "Ticket T2 given to engineering.", "False"]
+    assert "takes at most 3 arguments (to, title, after)" in out.stdout
+    assert got == [("ux", "The HUD", []), ("engineering", "A page", ["T1"])]
+    assert [name for name, _, _ in out.ledger] == ["create_ticket", "create_ticket"]
+
+
 def test_too_many_arguments_says_what_the_call_takes(tmp_path, tools, game):
     out = runner.run('read_file("a.js", 1, 2, 3)', tools, game)
     assert "takes at most 3 arguments (path, offset, lines)" in out.stdout

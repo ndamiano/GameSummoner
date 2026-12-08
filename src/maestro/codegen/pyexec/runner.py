@@ -5,6 +5,7 @@ the model reads a plain refusal, not a traceback; the kernel, not the check, is 
 from __future__ import annotations
 
 import ast
+import inspect
 import json
 import logging
 import os
@@ -17,6 +18,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from maestro.codegen.pyexec import rpc
+from maestro.codegen.pyexec.child import TOOLS
 
 logger = logging.getLogger(__name__)
 
@@ -84,7 +86,9 @@ def run(code: str, tools: Dict, root, timeout: float = TIMEOUT_SECONDS) -> Outco
     env = {"PYEXEC_FD": str(child.fileno()), "PYEXEC_ROOT": str(Path(root).resolve()),
            "PATH": "/usr/bin:/bin",
            "PYTHONPATH": os.pathsep.join(os.path.abspath(p) for p in sys.path if p), "PYTHONHASHSEED": "0",
-           "PYTHONDONTWRITEBYTECODE": "1"}
+           "PYTHONDONTWRITEBYTECODE": "1",
+           "PYEXEC_TOOLS": json.dumps({name: list(inspect.signature(fn).parameters)
+                                       for name, fn in tools.items() if name not in TOOLS})}
     proc = subprocess.Popen(
         [sys.executable, "-B", "-s", "-m", "maestro.codegen.pyexec.child"],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
