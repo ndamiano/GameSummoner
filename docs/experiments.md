@@ -3295,7 +3295,7 @@ text note is an idea failure for the look, not for the names. A mockup picture i
 input moves look and layout a long way on the same model, and holds the rules when the text
 beside it is short: the picture carries where and how, the text carries what exists. One run,
 one ask, with the mockup prompt, the pick and the note written by hand. Continued as
-`labs/mockup-first`.
+`labs/mockup-first`. Nick graded the note-plus-mockup arm on 2026-11-12: 8.
 
 **Details.** `labs/genre-first/README.md`.
 
@@ -3323,10 +3323,45 @@ the note has the right words; the two customers stand on top of each other; the 
 cards kept the generic text wall. The compare pass fixed none of these, and its background
 pastries now look like the ones to grab.
 
-**Verdict.** Unjudged: Nick has not played `generic/`, `picture/` or `compare/`. On the
-screenshots the chain reached a themed bakery ghost game with nobody in it, the picture beat the
-text on labels, and the compare pass bought little and may have cost readability. One run, one
-ask.
+**Verdict.** Nick, 2026-11-10, on `picture/` and `compare/`: 4. "It works, but most things about
+it are bad": gameplay "confusing at best", the level select "awful", no character animation; the
+compare pass "*definitely* not worth." That is the grade Flash-Next's 2026-10-30 chain build of
+the same ask got (`e30b96b10489`, 4), so with nobody in it the genre-and-mockup chain did not move
+the bakery ask on this model. The cats result that started it (genre-first, "looks so much
+better") had Nick's mockup prompt, pick and note in it. One run, one ask; the chain is not adopted
+on this evidence, and the next run is a battery, not another arm.
+
+**Details.** `labs/mockup-first/README.md`.
+
+## 2026-11-11 — the genre and mockup chain on four asks, two of them odd (DeepSeek API, prod `deepseek-4.1` entry; JEV and Qwen-Image 2512 on the local 5090)
+
+**Question.** The bakery run was one ask on Flash-Next. On DeepSeek, with nobody in it and the
+compare pass dropped, what does the chain (genre, generic build, mockup, one picture pass) make of
+four asks, two chosen to be odd? All four ran at once behind one GPU runner.
+
+| ask | run | generic build | picture pass | cost | Nick |
+|---|---|---|---|---|---|
+| "you are a lighthouse. you can only turn your beam. the ships have their own plans" | `b13f6e2c6938` | 24/24, 61 min | 28 min, 85 steps, 17 images | $1.47 | 5 |
+| "run the lost-and-found desk at a train station; every item has a story and some of the people claiming them are lying" | `ffa8a531fbe3` | 24/24, 49 min | 11 min, 86 steps | $1.03 | 6 |
+| "bullet hell where you're a bee defending the hive" | `c07299c33fbd` | 22/22, 68 min | 19 min, 93 steps, 4 images | $1.49 | 7 |
+| "a 3D game where you're a goat climbing a mountain village, headbutting things off ledges" | `fd367867eaa7` | 24/24, 88 min | 23 min, 200 steps (the cap, no `done`), 6 images | $2.09 | 3 |
+
+No stage retried, no llm job failed, nothing needed a hand; 2 h 18 min wall and $6.08 for the
+four. The picture pass put each mockup's HUD and frame on screen faithfully, on the three.js game
+too. What it did not do: the lighthouse ask was read as a tower defense with the beam as one
+feature, and a `sea-tile` that came back as a picture of a boat was tiled across the field; the
+lost-and-found desk matches its mockup exactly but the items are "Tag, Box, Cup", there are no
+stories and nobody lies in words; the goat is not readable on screen and the guards end a run in
+15 s.
+
+**Verdict.** Nick, 2026-11-11: bee 7, lostfound 6 ("It's got bones, the aesthetic is fine, but
+none of the mechanics matter"), lighthouse 5, goat 3; "a bit of a fever dream." Mean 5.25. The one
+ask with a control is bee: DeepSeek's mainline chain build of it was HIVE WARDEN, his 8, so this
+chain scored a point under the chain it would replace. With the bakery 4, five runs and none
+above the mainline's level: the chain builds reliably and themes the frame, and neither is what
+the grades turn on. Not adopted. The cats run that started it is an 8 (graded 2026-11-12), and
+it is the only one with a hand-written mockup prompt, a hand pick and a hand-written note. What the runs point at instead is content left generic by a
+theme-free first phase, an odd ask flattened to its nearest genre, and free-generated tiles.
 
 **Details.** `labs/mockup-first/README.md`.
 
@@ -3357,3 +3392,35 @@ works pretty dang well." The head crop was hand-picked from an earlier run, and 
 one-shot actions, other body plans, matting and foot lock are untested. Not wired. One run.
 
 **Details.** `labs/animation-model-i2i/README.md`.
+
+## 2026-11-16 to 11-17 — the whole game studio as code: a director, three leads, a fresh worker per ticket (local 5090, Flash-Next)
+
+Whether an org chart builds a better game than one loop: a director who owns the plan and the
+tickets, creative, engineering and ux leads who each own a desk, and a fresh worker hired per
+ticket, with a 48 h box. One run, "a tower defense game where cats defend a fish market". Paused
+by Nick at 16.6 h, played, and called finished: about 6000 turns, 30 tickets accepted, 13
+withdrawn, 13 open.
+
+| | |
+|---|---|
+| content at the end | 1 map, 5 cats, 4 pests, 10 waves; cats upgrade to level 3; no sound, no menu |
+| content in by | about hour 5; nothing added in the 11 h after |
+| last 8 h, about 2700 turns | 2276 `python`, 17 screenshots |
+| last 8 h, lines changed | `main.js` 618; notes, plans and 54 check scripts several thousand |
+| open tickets at the end | 11, 9 of them engineering's, the one seat that writes the game |
+
+The studio polished one map by measurement. The director accepted on instrument numbers, spent
+23 blind reads on the two ends of the road, and cut the ground-seam ticket when its instrument
+could not measure the floor; the seams are plain in a screenshot. Its done list had legibility
+lines and no content lines. Nick, after playing: better in many ways than the earlier labs, "a
+slightly funky first draft", and between 03:20 and 11:45 "we spent 8 hours and got 2-3 very minor
+visual upgrades." His faults: the prop clutter is hideous, placing a tower takes a click on a
+spot, a pick and a second click on a spot, and the title screen is a start button over the map.
+Depth, the thing he cares about, did not move: he wants 10 to 12 meaningfully different towers,
+4 to 5 distinct maps and progression across levels for this ask, and the same thing stated
+without the genre for any ask.
+
+**Verdict.** The harness holds for 16.6 h (tickets, workers, queue, withdraw, git, pause and
+resume). The org chart as built buys polish and no depth. Not adopted as is. One run, no score.
+
+**Details.** `labs/studio/README.md`.
