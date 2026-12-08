@@ -351,6 +351,29 @@ def test_play_presses_a_real_key_through_the_pages_own_handler(playable):
     assert r["result"]["keys"] == ["KeyD"] and r["result"]["x"] == 1
 
 
+_REBUILT_HTML = """<!doctype html><html><body><div id=menu></div><button id=still>Options</button><script>
+window.__game = { started: 0, options: 0 };
+document.getElementById('still').addEventListener('click', () => { window.__game.options += 1; });
+const draw = () => { const m = document.getElementById('menu'); m.innerHTML = '';
+  const b = document.createElement('button'); b.textContent = 'New game'; b.style.cssText = 'position:fixed;left:100px;top:100px;width:200px;height:60px';
+  b.addEventListener('click', () => { window.__game.started += 1; }); m.appendChild(b); requestAnimationFrame(draw); };
+draw();
+</script></body></html>"""
+
+
+@pytest.mark.browser
+def test_play_clicks_like_a_hand_and_names_a_button_that_is_rebuilt_under_the_press(tmp_path):
+    pytest.importorskip("playwright.sync_api")
+    _game(tmp_path, {"index.html": _REBUILT_HTML})
+    play = build_tools(RunState(tmp_path), "b1")["play"]
+    r = play(js="document.querySelector('#menu button').click(); const scripted = __game.started;"
+                "await __click(200, 130); const b = document.getElementById('still').getBoundingClientRect();"
+                "await __click(b.x + 5, b.y + 5); return {scripted, started: __game.started, options: __game.options};")
+    assert r["result"] == {"scripted": 1, "started": 1, "options": 1}
+    assert len(r["errors"]) == 1 and "made again while the page sits still: New game." in r["errors"][0]["message"]
+    assert "Options" not in r["errors"][0]["message"]
+
+
 @pytest.mark.browser
 def test_play_reports_what_the_script_threw_and_what_the_page_threw(playable):
     r = playable(js="setTimeout(() => { undefinedThing(); }, 0); await new Promise(r => setTimeout(r, 100)); throw new Error('nope');")
