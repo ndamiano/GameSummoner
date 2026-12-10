@@ -3462,3 +3462,40 @@ bill on this provider and belongs on every API request. Not measured: the same a
 a local model, and whether the cache holds as well on another day.
 
 **Details.** `labs/studio/README.md`.
+
+## 2026-12-09 to 12-10 — the model writes the game's music and sound effects itself (local 5090: Qwen4-35B-A3B, Flash-Next; APIs: DeepSeek V4.1 Flash, Muse Ember)
+
+Every game so far sounds the same because every game plays `lib/audio.js`: a seeded chiptune
+(`music.start(seed)`) and a handful of oscillator calls. `penguin-sled`'s creative lead asked for
+"a playful marimba-style melody... light brass-style accents" and could only get square waves;
+Nick named audio that game's biggest fault. Two questions, one run per model, no repeats.
+
+**Music.** One prompt (`labs/music-writing/prompt.txt`): compose the piece in the brief as a
+Python program that writes `song.mid` with `mido`, for a General MIDI soundfont. The brief is
+`penguin-sled`'s own music request nearly verbatim. Rendered through fluidsynth and FluidR3_GM.
+
+| | fix rounds | model time | output tokens | cost | the piece |
+|---|---|---|---|---|---|
+| Qwen4-35B-A3B, xhigh | 2 | 149 s | 73K | ~$0.14 on a rented card | 120 s, 7 instruments; two silent timing bugs, hand-fixed to hear it |
+| Flash-Next, xhigh | 2 | 479 s | 97K | ~$0.45 on a rented card | 115 s, marimba, brass, bass, drums |
+| DeepSeek V4.1 Flash, high | 0 | 84 s | 26.5K | $0.032 at peak | 166 s, two marimbas, trumpet, tuba, drums |
+| Muse Ember, max | 0 | 133 s | 31.6K | $0.016 | 140 s, sized past the longest run, ends on V to loop |
+
+Every pitched note in all four sat in one key. Qwen4's program ran and wrote a 4.6-hour file: a
+beat computed in ticks twice over. Nothing raised, so the fix loop never saw it; the check that
+would have is the file's length against the brief's.
+
+**Sound effects.** One prompt (`labs/sfx-writing/prompt.txt`): synthesize each sound from scratch
+in one numpy program, one WAV per sound. Five one-shots: sword slash, sword hit, grass footstep,
+coin pickup, explosion. Qwen4 76 s, 26K tokens; DeepSeek 52 s, 15K, $0.018; Muse 34 s, 12K, $0.006.
+All three ran first time, every sound at its asked length, none silent or clipped.
+
+**Verdict.** Works, on every model tried. Nick on the music: "Nothing is like 'damn this is
+amazing' but all of it is like 'dang, that's much better than what we have.'" On the effects:
+"Could they be better? Yeah probably. Are they good enough to go into the game? Yeah definitely";
+slash and hit "will make sense with an animation", the footstep was the one he did not get. A
+piece of music costs about a cent on an API, a set of five effects under two. Not measured: whether
+a build model, mid-game, asks for sound well, and what a game sounds like with it. That is the
+next step, a sound tool beside `generate_media` and one game built with it.
+
+**Details.** `labs/music-writing/README.md`, `labs/sfx-writing/README.md`.
