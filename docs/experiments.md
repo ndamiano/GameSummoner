@@ -3498,4 +3498,12 @@ piece of music costs about a cent on an API, a set of five effects under two. No
 a build model, mid-game, asks for sound well, and what a game sounds like with it. That is the
 next step, a sound tool beside `generate_media` and one game built with it.
 
+**Thinking off** (Qwen4 and DeepSeek at `none`, zero reasoning tokens; Muse at `minimal`, it refuses
+`none`). Every run worked first time. Music: Qwen4 7.6 s and 4.3K tokens against 149 s and 73K;
+DeepSeek $0.0056 against $0.032; Muse $0.0017 against $0.016. Effects: Qwen4 4.7 s against 76 s,
+DeepSeek $0.0026, Muse $0.0013. Nick: about the same quality everywhere except one Muse song, which
+a second run showed was variance ("much much better"). Thinking off is the choice: a piece of music
+on a rented card falls from about $0.14 to under a cent. Flash-Next was not run with thinking off
+(Basalt could not load beside 24 GB of other host RAM).
+
 **Details.** `labs/music-writing/README.md`, `labs/sfx-writing/README.md`.
