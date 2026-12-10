@@ -3506,4 +3506,17 @@ a second run showed was variance ("much much better"). Thinking off is the choic
 on a rented card falls from about $0.14 to under a cent. Flash-Next was not run with thinking off
 (Basalt could not load beside 24 GB of other host RAM).
 
+**Five moods**, thinking off, Qwen4 and DeepSeek: boss (tense), grief (sparse piano), eerie
+(atmosphere), victory (fanfare), cozy (warm acoustic), one brief each, each a different game. Every
+piece fit its mood by Nick's ear: "we're already worlds ahead of where we were". DeepSeek ran all
+five first time at $0.003 to $0.008; Qwen4 needed one to three fix rounds on every one, all mido
+misuse. Two programs ran clean and wrote broken files: DeepSeek's cozy at 57 minutes, its tracks
+ending far apart, and Qwen4's eerie with the same fault at 5 minutes. Levels as written ran from
+-24 to -60 LUFS, the soft moods quietest; "several of them are quiet as heck". Normalized to
+-18 LUFS: "much better", but "playing music too loud is NOT good"; -23 LUFS, true peak -2 dB, is
+the level ("yep, this is right").
+
+So the harness, not the model, owns three things: a piece's length against the ask, its tracks
+ending together, and its loudness.
+
 **Details.** `labs/music-writing/README.md`, `labs/sfx-writing/README.md`.
