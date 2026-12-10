@@ -196,7 +196,10 @@ restarted — Node caches the ESM config, and a stale one drops every custom cla
 
 ## Settings
 
-`src/config/settings.json`, gitignored. Copy from `settings.example.json`.
+`src/config/settings.json`, gitignored. Copy from `settings.example.json`. Keys, tokens and passwords
+go in `src/config/secrets.json` beside it (gitignored, mode 600), in the same shape: the loader lays
+it over settings.json at any depth, so `{"llm": {"deepseek-4.1": {"api": {"api_key": "…"}}}}`
+lands inside that entry. settings.json then holds nothing secret and can be read and shared.
 
 ### `llm`
 

@@ -19,6 +19,21 @@ def _merge(defaults: Dict[str, Any], loaded: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
+def _overlay(base: Dict[str, Any], over: Dict[str, Any]) -> Dict[str, Any]:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _overlay(out[k], v) if isinstance(out.get(k), dict) and isinstance(v, dict) else v
+    return out
+
+
+def read_settings(settings_path: Path) -> Dict[str, Any]:
+    settings = json.loads(settings_path.read_text())
+    secrets_path = settings_path.with_name("secrets.json")
+    if secrets_path.exists():
+        settings = _overlay(settings, json.loads(secrets_path.read_text()))
+    return settings
+
+
 _ENTRY_NAME = re.compile(r"[a-z0-9.-]{1,32}")
 _KINDS = ("self_hosted", "api", "local_gpu")
 _PROVIDERS = {"runpod", "aws"}
@@ -137,12 +152,9 @@ class SettingsManager:
     def _load_settings(self) -> Dict[str, Any]:
         try:
             if self.settings_path.exists():
-                with open(self.settings_path, 'r') as f:
-                    settings = json.load(f)
-                    logger.info(f"Settings loaded from {self.settings_path}")
-                    # Callers subscript this dict directly, so a key the file omits is a KeyError
-                    # rather than the schema default it looks like — layer the defaults under it.
-                    return _merge(self.defaults, settings)
+                settings = read_settings(self.settings_path)
+                logger.info(f"Settings loaded from {self.settings_path}")
+                return _merge(self.defaults, settings)
             else:
                 logger.info(f"Settings file not found, creating with defaults at {self.settings_path}")
                 self._save_settings(self.defaults)

@@ -47,6 +47,7 @@ rsync -az --delete \
   --exclude 'data/' \
   --exclude '.env' \
   --exclude 'src/config/settings.json' \
+  --exclude 'src/config/secrets.json' \
   "${REPO_ROOT}/" "${PROD_HOST}:${REMOTE_DIR}/"
 
 REVISION="$(git -C "${REPO_ROOT}" rev-parse --short HEAD)"

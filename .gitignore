@@ -16,6 +16,7 @@ venv/
 
 # Config
 src/config/settings.json
+src/config/secrets.json
 
 # Logs
 logs/

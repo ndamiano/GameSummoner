@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from config.settings_manager import SEATS, _merge, settings_manager, validate_llm, validate_seats
+from config.settings_manager import (SEATS, _merge, read_settings, settings_manager, validate_llm,
+                                     validate_seats)
 
 
 def test_merge_fills_keys_the_file_omits():
@@ -16,6 +17,23 @@ def test_merge_fills_keys_the_file_omits():
 def test_merge_lets_the_file_win():
     merged = _merge({"a": 1, "b": {"c": 1}}, {"a": 2, "b": {"c": 2}})
     assert merged == {"a": 2, "b": {"c": 2}}
+
+
+def test_secrets_json_lays_keys_into_the_entries_settings_json_names(tmp_path):
+    (tmp_path / "settings.json").write_text(json.dumps({
+        "llm": {"deepseek-4.1": {"model": "d", "api": {"base_url": "u", "effort": {"high": "high"}}},
+                "local": {"model": "l"}},
+        "s3": {"bucket": "b"}}))
+    (tmp_path / "secrets.json").write_text(json.dumps({
+        "llm": {"deepseek-4.1": {"api": {"api_key": "sk-x"}}},
+        "s3": {"secret_key": "s"}}))
+    settings = read_settings(tmp_path / "settings.json")
+    assert settings["llm"]["deepseek-4.1"] == {
+        "model": "d", "api": {"base_url": "u", "effort": {"high": "high"}, "api_key": "sk-x"}}
+    assert settings["llm"]["local"] == {"model": "l"}
+    assert settings["s3"] == {"bucket": "b", "secret_key": "s"}
+    (tmp_path / "secrets.json").unlink()
+    assert "api_key" not in read_settings(tmp_path / "settings.json")["llm"]["deepseek-4.1"]["api"]
 
 
 def test_example_settings_yield_every_key_callers_subscript():

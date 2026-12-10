@@ -19,14 +19,15 @@ Deliberately NOT backed up:
   re-stages it.
 - Unsettled runs — a run that never reached a playable finalize has no archive. Its game folder is
   a failed build's leftovers; the DB rows (spec, charge, events) survive via the snapshots.
-- `.env` + `src/config/settings.json` — secrets and box config never enter a backup target. Keep
-  the canonical copies in the password manager; recreating them is a provisioning step, not a
-  restore step.
+- `.env`, `src/config/settings.json` and `src/config/secrets.json` — secrets and box config never
+  enter a backup target. Keep the canonical copies in the password manager; recreating them is a
+  provisioning step, not a restore step.
 
 ## Secrets to provision (never committed)
 
-One application key, in the `s3` block of `src/config/settings.json`: `endpoint`, `region`,
-`bucket`, `access_key`, `secret_key`, `prefix`. The names are S3's; B2 issues the same pair as
+One application key, in the `s3` block of `src/config/settings.json` (its two keys in
+`src/config/secrets.json`): `endpoint`, `region`, `bucket`, `access_key`, `secret_key`, `prefix`.
+The names are S3's; B2 issues the same pair as
 keyID (→ `access_key`) and applicationKey (→ `secret_key`). `prefix` keeps boxes sharing a
 bucket out of each other's keys — prod runs unprefixed, every other box sets one (`"dev/"`):
 a dev snapshot overwriting prod's `latest` would be a poisoned restore. Both backup mechanisms read it; both idle with a log line
