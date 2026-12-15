@@ -3520,3 +3520,29 @@ So the harness, not the model, owns three things: a piece's length against the a
 ending together, and its loudness.
 
 **Details.** `labs/music-writing/README.md`, `labs/sfx-writing/README.md`.
+
+## 2026-12-14 to 12-15 — the studio on DeepSeek V4.1 Flash 1214 (DeepSeek API, `deepseek-4.1`, reasoning high; images on the local 5090)
+
+DeepSeek swapped 1214 in behind `deepseek-flash` at the same price, with large gains claimed on
+Terminal-Bench and DeepSWE. One run of `dragon-rpg`'s ask on `pipeline.py`, `n_ctx` 1,000,000,
+`usd_cap` 15, the game kept at $3 and $6 metered. The meter bills at peak, so $3 is what a user's
+$3 buys at peak and $6 what it buys off-peak.
+
+| | |
+|---|---|
+| at $3 | nothing served |
+| at $6 | milestone 1 closed (closed at $5.18, 3.5 h) |
+| at $15, 9.8 h | milestones 1 and 2 of 9 closed (2 at $9.93); milestone 3 three quarters done |
+| cost per closed milestone | $4.75 to $5.18 metered, about half that off-peak |
+| calls | 4,256, none failed, no resumes; 98.0% of prompt tokens cached |
+| tickets at the 150-turn cap | 0 of 86 |
+| parallel tool calls dropped | at most 8 replies |
+
+**Verdict.** One run, one ask, not yet played by Nick. 1214 runs the pipeline cleanly: no ticket at
+the turn cap and one repair per milestone, and its reviews find real faults that the fixes then
+mostly clear. But $3 at peak buys no game, and a milestone costs about $5 metered, so at these
+prices the whole nine-milestone game would be about $45. The parallel calls DeepSeek credits for
+1214's scores almost never happened in our harness, so dropping them cost nothing here. Not
+measured: 1017 on the same pipeline and ask, and image GPU cost, which the meter does not count.
+
+**Details.** `labs/studio/README.md`.
